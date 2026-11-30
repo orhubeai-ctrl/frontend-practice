@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { fetchToday, fetchSlots } from './api.js';
-import { buildCalendarGrid } from './data/date.js';
+import { buildCalendarGrid, isDateSelectable } from './data/date.js';
 import SiteHeader from './components/SiteHeader.jsx';
 import SiteFooter from './components/SiteFooter.jsx';
 import CalendarHeader from './components/CalendarHeader.jsx';
@@ -8,6 +8,9 @@ import CalendarGrid from './components/CalendarGrid.jsx';
 import TimeSlots from './components/TimeSlots.jsx';
 import BookingBottomBar from './components/BookingBottomBar.jsx';
 import './styles.css';
+
+const DEFAULT_DATE = { day: 5, month: 11, year: 2026 };
+const DEFAULT_TIME = '14:00';
 
 export default function App() {
   const [today, setToday] = useState(null);
@@ -35,25 +38,20 @@ export default function App() {
 
       try {
         const data = await fetchToday();
-
         if (cancelled) return;
 
         setToday(data);
-        setCurrentMonth(data.month);
-        setCurrentYear(data.year);
-        setSelectedDay(data.day);
-        setSelectedTime(null);
+        setCurrentMonth(DEFAULT_DATE.month);
+        setCurrentYear(DEFAULT_DATE.year);
+        setSelectedDay(DEFAULT_DATE.day);
+        setSelectedTime(DEFAULT_TIME);
         setSlots([]);
         setSlotsError('');
         setSlotsLoading(true);
       } catch (error) {
-        if (!cancelled) {
-          setTodayError(error.message);
-        }
+        if (!cancelled) setTodayError(error.message);
       } finally {
-        if (!cancelled) {
-          setTodayLoading(false);
-        }
+        if (!cancelled) setTodayLoading(false);
       }
     }
 
@@ -67,6 +65,7 @@ export default function App() {
   const selectedDateKey = selectedDay === null || currentMonth === null || currentYear === null
     ? null
     : currentYear + '-' + currentMonth + '-' + selectedDay;
+
   const latestSelectedDateKey = useRef(selectedDateKey);
   latestSelectedDateKey.current = selectedDateKey;
 
@@ -84,6 +83,7 @@ export default function App() {
       year: currentYear
     };
 
+    const requestKey = selectedDateKey;
     let cancelled = false;
 
     async function loadSlots() {
@@ -91,21 +91,22 @@ export default function App() {
       setSlotsError('');
       setSlots([]);
 
-      const requestKey = selectedDateKey;
-
       try {
         const data = await fetchSlots(requestedDate);
-
         if (cancelled) return;
 
         const responseKey = data.date.year + '-' + data.date.month + '-' + data.date.day;
-
         if (responseKey !== latestSelectedDateKey.current) return;
 
         setSlots(data.slots);
+        if (!data.slots.some((slot) => slot.time === '14:00' && slot.available) &&
+            requestKey === '2026-11-5') {
+          setSelectedTime(null);
+        }
       } catch (error) {
         if (!cancelled && requestKey === latestSelectedDateKey.current) {
           setSlotsError(error.message);
+          setSelectedTime(null);
         }
       } finally {
         if (!cancelled && requestKey === latestSelectedDateKey.current) {
@@ -134,7 +135,6 @@ export default function App() {
     if (currentMonth === null || currentYear === null) return;
 
     const nextMonth = new Date(currentYear, currentMonth + direction, 1);
-
     setCurrentMonth(nextMonth.getMonth());
     setCurrentYear(nextMonth.getFullYear());
     setSelectedDay(null);
@@ -146,12 +146,7 @@ export default function App() {
   }
 
   function handleDayClick(date) {
-    if (!today) return;
-
-    const todayDate = new Date(today.year, today.month, today.day);
-    const clickedDate = new Date(date.getFullYear(), date.getMonth(), date.getDate());
-
-    if (clickedDate < todayDate) return;
+    if (!today || !isDateSelectable(date, today)) return;
     if (date.getMonth() !== currentMonth || date.getFullYear() !== currentYear) return;
 
     setSelectedDay(date.getDate());
@@ -164,7 +159,6 @@ export default function App() {
 
   function handleTimeClick(time) {
     const slot = slots.find((item) => item.time === time);
-
     if (!slot || !slot.available || slotsLoading) return;
 
     setSelectedTime(time);
@@ -177,13 +171,13 @@ export default function App() {
   }
 
   if (todayLoading) {
-    return <div className="page-status">Загрузка…</div>;
+    return <div className="page-status" role="status">Загрузка…</div>;
   }
 
   if (todayError) {
     return (
       <div className="page-status">
-        <div className="error-message">
+        <div className="error-message" role="alert">
           <p>{todayError}</p>
           <button className="retry-button" type="button" onClick={() => setTodayAttempt((value) => value + 1)}>
             Повторить
@@ -198,16 +192,16 @@ export default function App() {
       <SiteHeader />
       <main className="main" id="main">
         <div className="page-top">
-          <a className="back-link" href="#master">← Назад к выбору барбера</a>
+          <a className="back-link" href="#master">← Назад к выбору мастера</a>
           <span className="step">ШАГ 4 ИЗ 6</span>
         </div>
 
         <section className="booking">
           <div className="intro">
-            <p className="eyebrow">CUT / CLUB · БАРБЕРШОП</p>
+            <p className="eyebrow">ТВОЙ СТИЛЬ. ТВОИ ПРАВИЛА.</p>
             <h1>Выберите дату<br />и время</h1>
             <p className="intro-text">
-              Выберите подходящую дату и свободное время для посещения CUT / CLUB.
+              Укажите удобный день и свободное время для посещения CUT / CLUB.
             </p>
 
             <div className="service-card" id="service">
@@ -215,14 +209,16 @@ export default function App() {
               <div>
                 <p className="card-caption">ВЫБРАННАЯ УСЛУГА</p>
                 <p className="service-name">Мужская стрижка</p>
-                <p className="service-details">Продолжительность: 60 минут</p>
+                <p className="service-details">45 минут · 1 800 ₽</p>
               </div>
             </div>
 
             <div className="master" id="master">
               <div>
-                <p className="master-label">ВАШ БАРБЕР</p>
-                <p className="master-name">Барбер выбран на предыдущем шаге</p>
+                <p className="master-label">ВАШ МАСТЕР</p>
+                <p className="master-name">Артём Соколов</p>
+                <p className="master-details">Старший барбер · 6 лет опыта</p>
+                <p className="master-specialty">Классика и современные стрижки</p>
               </div>
             </div>
           </div>
@@ -230,6 +226,10 @@ export default function App() {
           <div className="booking-panel" id="booking">
             <div className="panel-caption">ВЫБОР ДАТЫ И ВРЕМЕНИ</div>
             <div className="calendar-section">
+              <div className="calendar-description">
+                <p className="eyebrow">ДАТА ПОСЕЩЕНИЯ</p>
+                <p className="calendar-hint">Укажите удобный день и свободное время для посещения.</p>
+              </div>
               <CalendarHeader
                 month={currentMonth}
                 year={currentYear}
