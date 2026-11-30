@@ -133,6 +133,7 @@ export default function App() {
     setSelectedTime(null);
     setSlots([]);
     setSlotsError('');
+    setSlotsLoading(false);
   }
 
   function handleDayClick(date) {
@@ -146,6 +147,9 @@ export default function App() {
 
     setSelectedDay(date.getDate());
     setSelectedTime(null);
+    setSlots([]);
+    setSlotsError('');
+    setSlotsLoading(true);
   }
 
   function handleTimeClick(time) {
