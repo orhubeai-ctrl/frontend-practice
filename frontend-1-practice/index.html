@@ -1,147 +1,203 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Выбор даты и времени — Барбершоп</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Выбор даты и времени — CUT / CLUB</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <header class="header">
-        <a class="logo" href="#" aria-label="CUT / CLUB — главная">CUT / CLUB</a>
-        <nav class="navigation" aria-label="Основная навигация">
-            <a href="#">Главная</a>
-            <a href="#">Услуги</a>
-            <a href="#">Барберы</a>
-            <a href="#">Контакты</a>
-        </nav>
-        <a class="header-phone" href="#booking">Записаться</a>
-    </header>
+  <header class="header">
+    <a class="logo" href="#main" aria-label="CUT / CLUB — главная">CUT / CLUB</a>
+    <nav class="navigation" aria-label="Основная навигация">
+      <a href="#main">Главная</a>
+      <a href="#service">Услуги</a>
+      <a href="#master">Мастера</a>
+      <a href="#footer">Контакты</a>
+    </nav>
+    <a class="header-phone" href="#booking">Записаться</a>
+  </header>
 
-    <main class="main">
-        <div class="page-top">
-            <a class="back-link" href="#">← Назад к выбору барбера</a>
-            <span class="step">ШАГ 4 ИЗ 6</span>
+  <main class="main" id="main">
+    <div class="page-top">
+      <a class="back-link" href="#master">← Назад к выбору мастера</a>
+      <span class="step">ШАГ 4 ИЗ 6</span>
+    </div>
+
+    <section class="booking">
+      <aside class="intro">
+        <p class="eyebrow">ТВОЙ СТИЛЬ. ТВОИ ПРАВИЛА.</p>
+        <h1>Выберите дату<br>и время</h1>
+        <p class="intro-text">Укажите удобный день и свободное время для посещения CUT / CLUB.</p>
+
+        <div class="service-card" id="service">
+          <div class="service-icon">✂</div>
+          <div>
+            <p class="card-caption">ВЫБРАННАЯ УСЛУГА</p>
+            <p class="service-name">Мужская стрижка</p>
+            <p class="service-details">45 минут · 1 800 ₽</p>
+          </div>
         </div>
 
-        <section class="booking">
-            <div class="intro">
-                <p class="eyebrow">CUT / CLUB · БАРБЕРШОП</p>
-                <h1>Выберите дату<br>и время</h1>
-                <p class="intro-text">Выберите подходящую дату и свободное время для посещения CUT / CLUB.</p>
-                <div class="service-card">
-                    <div class="service-icon">✂</div>
-                    <div>
-                        <p class="card-caption">ВЫБРАННАЯ УСЛУГА</p>
-                        <p class="service-name">Мужская стрижка</p>
-                        <p class="service-details">Продолжительность: 1 час</p>
-                    </div>
-                </div>
-                <div class="master">
-                    <div>
-                        <p class="master-label">ВАШ БАРБЕР</p>
-                        <p class="master-name">Барбер выбран на предыдущем шаге</p>
-                    </div>
-                </div>
+        <div class="master" id="master">
+          <div>
+            <p class="master-label">ВАШ МАСТЕР</p>
+            <p class="master-name">Артём Соколов</p>
+            <p class="master-details">Старший барбер · 6 лет опыта</p>
+            <p class="master-specialty">Классика и современные стрижки</p>
+          </div>
+        </div>
+      </aside>
+
+      <section class="booking-panel" id="booking">
+        <div class="panel-caption">ВЫБОР ДАТЫ И ВРЕМЕНИ</div>
+
+        <div class="calendar-section">
+          <div class="calendar-description">
+            <p class="eyebrow">ДАТА ПОСЕЩЕНИЯ</p>
+            <p class="calendar-hint">Укажите удобный день и свободное время для посещения.</p>
+          </div>
+          <div class="section-heading">
+            <div>
+              <h2>Декабрь 2026</h2>
             </div>
-
-            <div class="booking-panel" id="booking">
-                <div class="calendar-section">
-                    <div class="section-heading">
-                        <div>
-                            <p class="eyebrow">ДАТА ВИЗИТА</p>
-                            <h2>Ноябрь 2026</h2>
-                        </div>
-                        <div class="month-controls">
-                            <button class="arrow" type="button" aria-label="Предыдущий месяц">‹</button>
-                            <button class="arrow" type="button" aria-label="Следующий месяц">›</button>
-                        </div>
-                    </div>
-                    <div class="calendar" aria-label="Календарь ноября 2026">
-                        <span class="weekday">ПН</span><span class="weekday">ВТ</span>
-                        <span class="weekday">СР</span><span class="weekday">ЧТ</span>
-                        <span class="weekday">ПТ</span><span class="weekday">СБ</span>
-                        <span class="weekday">ВС</span>
-                        <button class="day muted" type="button" disabled>26</button>
-                        <button class="day muted" type="button" disabled>27</button>
-                        <button class="day muted" type="button" disabled>28</button>
-                        <button class="day muted" type="button" disabled>29</button>
-                        <button class="day muted" type="button" disabled>30</button>
-                        <button class="day muted" type="button" disabled>31</button>
-                        <button class="day" type="button" disabled>1</button>
-                        <button class="day" type="button" disabled>2</button>
-                        <button class="day" type="button" disabled>3</button>
-                        <button class="day" type="button" disabled>4</button>
-                        <button class="day" type="button" disabled>5</button>
-                        <button class="day" type="button" disabled>6</button>
-                        <button class="day" type="button" disabled>7</button>
-                        <button class="day" type="button" disabled>8</button>
-                        <button class="day" type="button" disabled>9</button>
-                        <button class="day" type="button" disabled>10</button>
-                        <button class="day" type="button" disabled>11</button>
-                        <button class="day" type="button" disabled>12</button>
-                        <button class="day" type="button" disabled>13</button>
-                        <button class="day" type="button" disabled>14</button>
-                        <button class="day" type="button" disabled>15</button>
-                        <button class="day" type="button" disabled>16</button>
-                        <button class="day" type="button" disabled>17</button>
-                        <button class="day" type="button" disabled>18</button>
-                        <button class="day" type="button" disabled>19</button>
-                        <button class="day" type="button" disabled>20</button>
-                        <button class="day" type="button" disabled>21</button>
-                        <button class="day" type="button" disabled>22</button>
-                        <button class="day" type="button" disabled>23</button>
-                        <button class="day" type="button" disabled>24</button>
-                        <button class="day" type="button" disabled>25</button>
-                        <button class="day" type="button" disabled>26</button>
-                        <button class="day" type="button" disabled>27</button>
-                        <button class="day" type="button" disabled>28</button>
-                        <button class="day" type="button" disabled>29</button>
-                        <button class="day selected" type="button" aria-pressed="true">30</button>
-                        <button class="day muted" type="button" disabled>1</button>
-                        <button class="day muted" type="button" disabled>2</button>
-                        <button class="day muted" type="button" disabled>3</button>
-                        <button class="day muted" type="button" disabled>4</button>
-                        <button class="day muted" type="button" disabled>5</button>
-                        <button class="day muted" type="button" disabled>6</button>
-                    </div>
-                </div>
-
-                <div class="time-section">
-                    <div class="section-heading time-heading">
-                        <div>
-                            <p class="eyebrow">ДОСТУПНОЕ ВРЕМЯ</p>
-                            <h2>Понедельник, 30 ноября 2026</h2>
-                        </div>
-                    </div>
-                    <div class="time-grid">
-                        <button class="time-slot" type="button">10:00</button>
-                        <button class="time-slot booked" type="button" disabled>11:00</button>
-                        <button class="time-slot" type="button">12:00</button>
-                        <button class="time-slot" type="button">13:00</button>
-                        <button class="time-slot booked" type="button" disabled>14:00</button>
-                        <button class="time-slot" type="button">15:00</button>
-                        <button class="time-slot" type="button">16:00</button>
-                        <button class="time-slot booked" type="button" disabled>17:00</button>
-                    </div>
-                    <div class="legend">
-                        <span><i class="legend-dot free"></i> Свободно</span>
-                        <span><i class="legend-dot busy"></i> Занято</span>
-                    </div>
-                </div>
-
-                <div class="booking-bottom">
-                    <p>Выберите удобное время для записи</p>
-                    <button class="continue-button" type="button">Продолжить <span>→</span></button>
-                </div>
+            <div class="month-controls">
+              <button class="arrow" type="button" aria-label="Предыдущий месяц">‹</button>
+              <button class="arrow" type="button" aria-label="Следующий месяц">›</button>
             </div>
+          </div>
+          <div class="calendar" aria-label="Календарь декабря 2026">
+            <span class="weekday">ПН</span><span class="weekday">ВТ</span>
+            <span class="weekday">СР</span><span class="weekday">ЧТ</span>
+            <span class="weekday">ПТ</span><span class="weekday">СБ</span>
+            <span class="weekday">ВС</span>
+            <button class="day muted" type="button" disabled>30</button>
+            <button class="day" type="button">1</button>
+            <button class="day" type="button">2</button>
+            <button class="day" type="button">3</button>
+            <button class="day" type="button">4</button>
+            <button class="day selected" type="button" aria-pressed="true">5</button>
+            <button class="day" type="button" disabled>6</button>
+            <button class="day" type="button">7</button>
+            <button class="day" type="button">8</button>
+            <button class="day" type="button">9</button>
+            <button class="day" type="button">10</button>
+            <button class="day" type="button">11</button>
+            <button class="day" type="button">12</button>
+            <button class="day" type="button" disabled>13</button>
+            <button class="day" type="button">14</button>
+            <button class="day" type="button">15</button>
+            <button class="day" type="button">16</button>
+            <button class="day" type="button">17</button>
+            <button class="day" type="button">18</button>
+            <button class="day" type="button">19</button>
+            <button class="day" type="button" disabled>20</button>
+            <button class="day" type="button" disabled>21</button>
+            <button class="day" type="button" disabled>22</button>
+            <button class="day" type="button" disabled>23</button>
+            <button class="day" type="button" disabled>24</button>
+            <button class="day" type="button" disabled>25</button>
+            <button class="day" type="button" disabled>26</button>
+            <button class="day" type="button" disabled>27</button>
+            <button class="day" type="button" disabled>28</button>
+            <button class="day" type="button" disabled>29</button>
+            <button class="day" type="button" disabled>30</button>
+            <button class="day" type="button" disabled>31</button>
+            <button class="day muted" type="button" disabled>1</button>
+            <button class="day muted" type="button" disabled>2</button>
+            <button class="day muted" type="button" disabled>3</button>
+            <button class="day muted" type="button" disabled>4</button>
+            <button class="day muted" type="button" disabled>5</button>
+            <button class="day muted" type="button" disabled>6</button>
+            <button class="day muted" type="button" disabled>7</button>
+            <button class="day muted" type="button" disabled>8</button>
+            <button class="day muted" type="button" disabled>9</button>
+            <button class="day muted" type="button" disabled>10</button>
+          </div>
+          <div class="legend calendar-legend">
+            <span><i class="legend-dot free"></i> Дата доступна</span>
+            <span><i class="legend-dot busy"></i> Дата недоступна</span>
+          </div>
+        </div>
+
+        <section class="time-section" aria-labelledby="time-title">
+          <div class="section-heading time-heading">
+            <div>
+              <p class="eyebrow">ВЫБРАНО 5 ДЕКАБРЯ</p>
+              <h2 id="time-title">Свободное время</h2>
+              <p class="time-date">Суббота, 5 декабря 2026 года</p>
+            </div>
+          </div>
+
+          <div class="slot-periods">
+            <div class="time-period">
+              <h3>УТРО</h3>
+              <div class="time-grid">
+                <button class="time-slot" type="button">10:00</button>
+                <button class="time-slot" type="button">11:00</button>
+              </div>
+            </div>
+            <div class="time-period">
+              <h3>ДЕНЬ</h3>
+              <div class="time-grid">
+                <button class="time-slot" type="button">12:00</button>
+                <button class="time-slot booked" type="button" disabled>13:00</button>
+                <button class="time-slot selected" type="button" aria-pressed="true">14:00</button>
+                <button class="time-slot" type="button">15:30</button>
+              </div>
+            </div>
+            <div class="time-period">
+              <h3>ВЕЧЕР</h3>
+              <div class="time-grid">
+                <button class="time-slot" type="button">17:00</button>
+                <button class="time-slot" type="button">18:30</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="legend">
+            <span><i class="legend-dot free"></i> Свободно</span>
+            <span><i class="legend-dot busy"></i> Занято</span>
+          </div>
         </section>
-    </main>
 
-    <footer class="footer">
-        <span>CUT / CLUB</span>
-        <p>Мужские стрижки и уход за бородой</p>
-        <span>© 2026</span>
-    </footer>
+        <div class="booking-bottom">
+          <div class="bottom-selection">
+            <div class="bottom-date">
+              <span class="bottom-label">ВЫБРАННАЯ ДАТА</span>
+              <strong>Суббота, 5 декабря 2026 года</strong>
+            </div>
+            <div class="bottom-time">
+              <span class="bottom-label">ВЫБРАННОЕ ВРЕМЯ</span>
+              <strong>14:00</strong>
+            </div>
+          </div>
+          <div class="bottom-action">
+            <a class="back-button" href="#master">Назад</a>
+            <button class="continue-button" type="button">Продолжить <span>→</span></button>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer">
+    <div class="footer-brand">
+      <strong>CUT / CLUB</strong>
+      <span>Твой стиль. Твои правила.</span>
+    </div>
+    <nav class="footer-nav" aria-label="Навигация в подвале">
+      <a href="#main">Главная</a>
+      <a href="#service">Услуги</a>
+      <a href="#master">Мастера</a>
+      <a href="#footer">Контакты</a>
+    </nav>
+    <div class="footer-contacts">
+      <a href="tel:+79000000000">+7 (900) 000-00-00</a>
+      <span>Ежедневно 10:00–21:00</span>
+      <span>г. Москва, ул. Барберская, 10</span>
+    </div>
+    <p class="footer-copy">© 2026 CUT / CLUB. Все права защищены.</p>
+  </footer>
 </body>
 </html>
