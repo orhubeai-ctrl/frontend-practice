@@ -207,7 +207,7 @@ export default function App() {
             </div>
           </div>
 
-          <div className="booking-panel">
+          <div className="booking-panel" id="booking">
             <div className="calendar-section">
               <CalendarHeader
                 month={currentMonth}
