@@ -1,20 +1,15 @@
 const TIMES = [
-  '10:00', '11:00', '12:00', '13:00',
-  '14:00', '15:00', '16:00', '17:00'
+  { time: '10:00', available: true },
+  { time: '11:00', available: true },
+  { time: '12:00', available: true },
+  { time: '13:00', available: false },
+  { time: '14:00', available: true },
+  { time: '15:30', available: true },
+  { time: '17:00', available: true },
+  { time: '18:30', available: true }
 ];
 
 export function buildSlots(date) {
   if (!date) return [];
-
-  const dayNumber = date.getDate() + date.getMonth();
-  const busySlots = new Set([
-    dayNumber % TIMES.length,
-    (dayNumber + 3) % TIMES.length,
-    (dayNumber + 5) % TIMES.length
-  ]);
-
-  return TIMES.map((time, index) => ({
-    time,
-    available: !busySlots.has(index)
-  }));
+  return TIMES.map((slot) => ({ ...slot }));
 }
