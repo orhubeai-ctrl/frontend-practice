@@ -207,11 +207,40 @@ h1 {
 }
 
 .master-name {
-  margin-bottom: 0;
+  margin-bottom: 4px;
   color: var(--ink);
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 700;
   line-height: 1.5;
+}
+
+.master-details,
+.master-specialty {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.calendar-description {
+  margin-bottom: 16px;
+}
+
+.calendar-description .eyebrow {
+  margin-bottom: 6px;
+}
+
+.calendar-hint,
+.time-date {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.time-date {
+  margin-top: 6px;
+  text-transform: capitalize;
 }
 
 .booking-panel {
@@ -533,6 +562,19 @@ h2 {
   gap: 12px;
 }
 
+.back-button {
+  padding: 12px 16px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+.back-button:hover {
+  color: var(--accent);
+}
+
 .continue-button {
   padding: 13px 20px;
   border: 1px solid var(--accent);
@@ -569,25 +611,57 @@ h2 {
 }
 
 .footer {
-  min-height: 76px;
-  padding: 18px max(5%, calc((100% - 1200px) / 2));
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
+  padding: 27px max(5%, calc((100% - 1200px) / 2)) 18px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: start;
+  gap: 24px;
   border-top: 1px solid var(--line);
   background: var(--card);
 }
 
-.footer > span:first-child {
-  font-size: 17px;
+.footer-brand,
+.footer-nav,
+.footer-contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.footer p,
-.footer > span:last-child {
-  margin: 0;
+.footer-brand strong {
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.footer-brand span,
+.footer-nav a,
+.footer-contacts a,
+.footer-contacts span {
   color: var(--muted);
   font-size: 12px;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.footer-nav a:hover,
+.footer-contacts a:hover {
+  color: var(--accent);
+}
+
+.footer-contacts {
+  justify-self: end;
+}
+
+.footer-copy {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
 }
 
 @media (max-width: 1000px) {
@@ -670,14 +744,23 @@ h2 {
   }
 
   .footer {
-    padding: 18px 5%;
-    flex-wrap: wrap;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 22px 5% 16px;
   }
 
-  .footer p {
-    order: 3;
-    width: 100%;
-    text-align: center;
+  .footer-nav {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .footer-contacts {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  .footer-copy {
+    grid-column: 1 / -1;
   }
 }
 
