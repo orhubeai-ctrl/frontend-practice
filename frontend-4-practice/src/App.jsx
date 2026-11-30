@@ -187,7 +187,7 @@ export default function App() {
       <main className="main" id="main">
         <div className="page-top">
           <a className="back-link" href="#master">← Назад к выбору барбера</a>
-          <span className="step">CUT / CLUB · ОНЛАЙН-ЗАПИСЬ</span>
+          <span className="step">ШАГ 4 ИЗ 6</span>
         </div>
 
         <section className="booking">
@@ -195,7 +195,7 @@ export default function App() {
             <p className="eyebrow">CUT / CLUB · БАРБЕРШОП</p>
             <h1>Выберите дату<br />и время</h1>
             <p className="intro-text">
-              Подберите удобное время для визита. Свободные часы обновляются после выбора даты.
+              Выберите подходящую дату и свободное время для посещения CUT / CLUB.
             </p>
 
             <div className="service-card" id="service">
