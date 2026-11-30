@@ -1,31 +1,37 @@
-const now = new Date();
+const currentDate = new Date();
 
 export const today = {
-  day: now.getDate(),
-  month: now.getMonth(),
-  year: now.getFullYear()
+  day: currentDate.getDate(),
+  month: currentDate.getMonth(),
+  year: currentDate.getFullYear()
 };
 
 const TODAY_SLOTS = [
   { time: '09:00', available: true },
-  { time: '10:30', available: false },
+  { time: '10:00', available: false },
+  { time: '11:00', available: true },
   { time: '12:00', available: true },
-  { time: '13:30', available: true },
-  { time: '15:00', available: false },
-  { time: '16:30', available: true },
+  { time: '13:00', available: false },
+  { time: '14:00', available: true },
+  { time: '15:00', available: true },
+  { time: '16:00', available: false },
+  { time: '17:00', available: true },
   { time: '18:00', available: true },
-  { time: '19:30', available: false }
+  { time: '19:00', available: false }
 ];
 
-const ALTERNATE_SLOTS = [
+const OTHER_DAYS_SLOTS = [
   { time: '09:00', available: false },
-  { time: '10:30', available: true },
-  { time: '12:00', available: true },
-  { time: '13:30', available: false },
-  { time: '15:00', available: true },
-  { time: '16:30', available: false },
+  { time: '10:00', available: true },
+  { time: '11:00', available: true },
+  { time: '12:00', available: false },
+  { time: '13:00', available: true },
+  { time: '14:00', available: true },
+  { time: '15:00', available: false },
+  { time: '16:00', available: true },
+  { time: '17:00', available: false },
   { time: '18:00', available: true },
-  { time: '19:30', available: true }
+  { time: '19:00', available: true }
 ];
 
 export function getSlotsForDate(date) {
@@ -34,7 +40,7 @@ export function getSlotsForDate(date) {
     date.month === today.month &&
     date.year === today.year;
 
-  const source = isToday ? TODAY_SLOTS : ALTERNATE_SLOTS;
+  const source = isToday ? TODAY_SLOTS : OTHER_DAYS_SLOTS;
 
   return source.map((slot) => ({ ...slot }));
 }
