@@ -86,7 +86,6 @@ export default function App() {
             </div>
 
             <div className="master" id="master">
-              <div className="master-avatar">Б</div>
               <div>
                 <p className="master-label">ВАШ БАРБЕР</p>
                 <p className="master-name">Выбранный барбер</p>
