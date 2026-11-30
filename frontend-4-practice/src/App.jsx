@@ -44,7 +44,7 @@ export default function App() {
         setCurrentMonth(DEFAULT_DATE.month);
         setCurrentYear(DEFAULT_DATE.year);
         setSelectedDay(DEFAULT_DATE.day);
-        setSelectedTime(DEFAULT_TIME);
+        setSelectedTime(null);
         setSlots([]);
         setSlotsError('');
         setSlotsLoading(true);
