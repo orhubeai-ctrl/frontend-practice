@@ -33,6 +33,11 @@ export function mockApiPlugin() {
         await wait(DELAY_MS);
 
         if (url.pathname === '/api/booking/today') {
+          if (url.searchParams.get('error') === '1') {
+            sendJson(res, 500, { error: 'Не удалось загрузить текущую дату. Попробуйте ещё раз.' });
+            return;
+          }
+
           sendJson(res, 200, today);
           return;
         }
@@ -49,15 +54,18 @@ export function mockApiPlugin() {
             year: Number(url.searchParams.get('year'))
           };
 
+          const parsedDate = new Date(date.year, date.month, date.day);
           const validDate =
             Number.isInteger(date.day) &&
-            date.day >= 1 &&
-            date.day <= 31 &&
             Number.isInteger(date.month) &&
+            Number.isInteger(date.year) &&
+            date.year >= 1 &&
             date.month >= 0 &&
             date.month <= 11 &&
-            Number.isInteger(date.year) &&
-            date.year >= 1;
+            date.day >= 1 &&
+            parsedDate.getFullYear() === date.year &&
+            parsedDate.getMonth() === date.month &&
+            parsedDate.getDate() === date.day;
 
           if (!validDate) {
             sendJson(res, 400, { error: 'Передана некорректная дата' });
