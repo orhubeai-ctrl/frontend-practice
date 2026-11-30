@@ -65,8 +65,8 @@ export default function App() {
       <SiteHeader />
       <main className="main" id="main">
         <div className="page-top">
-          <a className="back-link" href="#main">← Назад к выбору мастера</a>
-          <span className="step">ШАГ 3 ИЗ 5</span>
+          <a className="back-link" href="#main">← Назад к выбору барбера</a>
+          <span className="step">ШАГ 4 ИЗ 6</span>
         </div>
 
         <section className="booking">
