@@ -52,6 +52,7 @@ export default function App() {
 
     setSelectedDay(day);
     setSelectedTime(null);
+    setContinueMessage('');
     setSlots(buildSlots(date));
   }
 
