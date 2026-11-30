@@ -20,15 +20,11 @@ const DECEMBER_2026_AVAILABLE_DAYS = new Set([
 export function compareDates(date1, date2) {
   const first = new Date(date1.getFullYear(), date1.getMonth(), date1.getDate()).getTime();
   const second = new Date(date2.getFullYear(), date2.getMonth(), date2.getDate()).getTime();
-
-  if (first < second) return -1;
-  if (first > second) return 1;
-  return 0;
+  return first < second ? -1 : first > second ? 1 : 0;
 }
 
 export function isDateSelectable(date, today) {
   const currentDay = new Date(today.year, today.month, today.day);
-
   if (compareDates(date, currentDay) < 0) return false;
 
   if (date.getFullYear() === 2026 && date.getMonth() === 11) {
@@ -43,13 +39,11 @@ export function buildCalendarGrid(year, month) {
   const mondayOffset = (firstDay.getDay() + 6) % 7;
   const gridStart = new Date(year, month, 1 - mondayOffset);
 
-  return Array.from({ length: 42 }, (_, index) => {
-    return new Date(
-      gridStart.getFullYear(),
-      gridStart.getMonth(),
-      gridStart.getDate() + index
-    );
-  });
+  return Array.from({ length: 42 }, (_, index) => new Date(
+    gridStart.getFullYear(),
+    gridStart.getMonth(),
+    gridStart.getDate() + index
+  ));
 }
 
 export function formatSelectedDate(date) {
