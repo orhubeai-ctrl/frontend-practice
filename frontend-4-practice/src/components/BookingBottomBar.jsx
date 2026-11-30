@@ -19,6 +19,7 @@ export default function BookingBottomBar({
         </div>
       </div>
       <div className="bottom-action">
+        <a className="back-button" href="#master">Назад</a>
         <button
           className="continue-button"
           type="button"
