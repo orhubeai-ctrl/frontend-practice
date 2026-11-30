@@ -166,7 +166,8 @@ export default function App() {
   }
 
   function handleContinue() {
-    if (!selectedDate || !selectedTime) return;
+    const selectedSlot = slots.find((slot) => slot.time === selectedTime && slot.available);
+    if (!selectedDate || !selectedTime || !selectedSlot || slotsLoading || slotsError) return;
     setContinueMessage('Дата и время выбраны. Следующий шаг — контактные данные.');
   }
 
@@ -259,6 +260,7 @@ export default function App() {
             <BookingBottomBar
               selectedDate={selectedDate}
               selectedTime={selectedTime}
+              canContinue={Boolean(selectedDate && selectedTime && !slotsLoading && !slotsError && slots.some((slot) => slot.time === selectedTime && slot.available))}
               onContinue={handleContinue}
               continueMessage={continueMessage}
             />
