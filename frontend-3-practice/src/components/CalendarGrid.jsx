@@ -2,14 +2,7 @@ import { isDateSelectable } from '../data/date.js';
 
 const WEEKDAYS = ['ПН', 'ВТ', 'СР', 'ЧТ', 'ПТ', 'СБ', 'ВС'];
 
-export default function CalendarGrid({
-  days,
-  month,
-  year,
-  today,
-  selectedDay,
-  onDayClick
-}) {
+export default function CalendarGrid({ days, month, year, today, selectedDay, onDayClick }) {
   return (
     <div className="calendar" aria-label="Календарь">
       {WEEKDAYS.map((weekday) => (
@@ -19,8 +12,7 @@ export default function CalendarGrid({
       {days.map((date) => {
         const isCurrentMonth = date.getMonth() === month && date.getFullYear() === year;
         const isSelected = isCurrentMonth && date.getDate() === selectedDay;
-        const isSelectable = isCurrentMonth &&
-          isDateSelectable(date.getDate(), date.getMonth(), date.getFullYear(), today);
+        const isSelectable = isCurrentMonth && isDateSelectable(date, today);
 
         const classNames = [
           'day',
