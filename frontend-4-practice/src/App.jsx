@@ -19,6 +19,7 @@ export default function App() {
   const [currentYear, setCurrentYear] = useState(null);
   const [selectedDay, setSelectedDay] = useState(null);
   const [selectedTime, setSelectedTime] = useState(null);
+  const [continueMessage, setContinueMessage] = useState('');
 
   const [slots, setSlots] = useState([]);
   const [slotsLoading, setSlotsLoading] = useState(false);
@@ -135,6 +136,7 @@ export default function App() {
     setCurrentYear(nextMonth.getFullYear());
     setSelectedDay(null);
     setSelectedTime(null);
+    setContinueMessage('');
     setSlots([]);
     setSlotsError('');
     setSlotsLoading(false);
@@ -151,6 +153,7 @@ export default function App() {
 
     setSelectedDay(date.getDate());
     setSelectedTime(null);
+    setContinueMessage('');
     setSlots([]);
     setSlotsError('');
     setSlotsLoading(true);
@@ -162,6 +165,12 @@ export default function App() {
     if (!slot || !slot.available || slotsLoading) return;
 
     setSelectedTime(time);
+    setContinueMessage('');
+  }
+
+  function handleContinue() {
+    if (!selectedDate || !selectedTime) return;
+    setContinueMessage('Дата и время выбраны. Следующий шаг — контактные данные.');
   }
 
   if (todayLoading) {
@@ -247,6 +256,8 @@ export default function App() {
             <BookingBottomBar
               selectedDate={selectedDate}
               selectedTime={selectedTime}
+              onContinue={handleContinue}
+              continueMessage={continueMessage}
             />
           </div>
         </section>
