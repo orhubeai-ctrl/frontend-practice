@@ -13,6 +13,10 @@ export const DAYS_OF_WEEK = [
   'Четверг', 'Пятница', 'Суббота'
 ];
 
+const DECEMBER_2026_AVAILABLE_DAYS = new Set([
+  1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 14, 15, 16, 17, 18, 19
+]);
+
 export function compareDates(date1, date2) {
   const first = new Date(date1.getFullYear(), date1.getMonth(), date1.getDate()).getTime();
   const second = new Date(date2.getFullYear(), date2.getMonth(), date2.getDate()).getTime();
@@ -22,9 +26,16 @@ export function compareDates(date1, date2) {
   return 0;
 }
 
-export function isDateSelectable(day, month, year, today) {
-  const date = new Date(year, month, day);
-  return compareDates(date, today) >= 0;
+export function isDateSelectable(date, today) {
+  const currentDay = new Date(today.year, today.month, today.day);
+
+  if (compareDates(date, currentDay) < 0) return false;
+
+  if (date.getFullYear() === 2026 && date.getMonth() === 11) {
+    return DECEMBER_2026_AVAILABLE_DAYS.has(date.getDate());
+  }
+
+  return true;
 }
 
 export function buildCalendarGrid(year, month) {
@@ -44,8 +55,14 @@ export function buildCalendarGrid(year, month) {
 export function formatSelectedDate(date) {
   if (!date) return 'Дата не выбрана';
 
-  const weekday = DAYS_OF_WEEK[date.getDay()];
-  const month = MONTHS_GENITIVE[date.getMonth()];
-
-  return weekday + ', ' + date.getDate() + ' ' + month + ' ' + date.getFullYear();
+  return (
+    DAYS_OF_WEEK[date.getDay()] +
+    ', ' +
+    date.getDate() +
+    ' ' +
+    MONTHS_GENITIVE[date.getMonth()] +
+    ' ' +
+    date.getFullYear() +
+    ' года'
+  );
 }
