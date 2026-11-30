@@ -43,6 +43,9 @@ export default function App() {
         setCurrentYear(data.year);
         setSelectedDay(data.day);
         setSelectedTime(null);
+        setSlots([]);
+        setSlotsError('');
+        setSlotsLoading(true);
       } catch (error) {
         if (!cancelled) {
           setTodayError(error.message);
