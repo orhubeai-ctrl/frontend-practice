@@ -45,7 +45,13 @@ export default function App() {
   }
 
   function handleDayClick(date) {
-    if (!isDateSelectable(date, { day: today.getDate(), month: today.getMonth(), year: today.getFullYear() })) return;
+    const todayDate = {
+      day: today.getDate(),
+      month: today.getMonth(),
+      year: today.getFullYear()
+    };
+
+    if (!isDateSelectable(date, todayDate)) return;
     if (date.getMonth() !== currentMonth || date.getFullYear() !== currentYear) return;
 
     setSelectedDay(date.getDate());
@@ -98,6 +104,7 @@ export default function App() {
                 <p className="master-label">ВАШ МАСТЕР</p>
                 <p className="master-name">Артём Соколов</p>
                 <p className="master-details">Старший барбер · 6 лет опыта</p>
+                <p className="master-specialty">Классика и современные стрижки</p>
               </div>
             </div>
           </div>
@@ -105,6 +112,10 @@ export default function App() {
           <div className="booking-panel" id="booking">
             <div className="panel-caption">ВЫБОР ДАТЫ И ВРЕМЕНИ</div>
             <div className="calendar-section">
+              <div className="calendar-description">
+                <p className="eyebrow">ДАТА ПОСЕЩЕНИЯ</p>
+                <p className="calendar-hint">Укажите удобный день и свободное время для посещения.</p>
+              </div>
               <CalendarHeader
                 month={currentMonth}
                 year={currentYear}
