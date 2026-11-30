@@ -47,37 +47,41 @@ export default function TimeSlots({
       )}
 
       {hasDate && !loading && !error && (
-        <>
-          <div className="slot-periods">
-            {periods.map((period) => (
-              <div className="time-period" key={period.name}>
-                <h3>{period.name}</h3>
-                <div className="time-grid">
-                  {period.items.map((slot) => (
-                    <button
-                      className={[
-                        'time-slot',
-                        !slot.available ? 'booked' : '',
-                        selectedTime === slot.time ? 'selected' : ''
-                      ].filter(Boolean).join(' ')}
-                      type="button"
-                      key={slot.time}
-                      disabled={!slot.available}
-                      aria-pressed={selectedTime === slot.time}
-                      onClick={() => onSelectTime(slot.time)}
-                    >
-                      {slot.time}
-                    </button>
-                  ))}
+        periods.length > 0 ? (
+          <>
+            <div className="slot-periods">
+              {periods.map((period) => (
+                <div className="time-period" key={period.name}>
+                  <h3>{period.name}</h3>
+                  <div className="time-grid">
+                    {period.items.map((slot) => (
+                      <button
+                        className={[
+                          'time-slot',
+                          !slot.available ? 'booked' : '',
+                          selectedTime === slot.time ? 'selected' : ''
+                        ].filter(Boolean).join(' ')}
+                        type="button"
+                        key={slot.time}
+                        disabled={!slot.available}
+                        aria-pressed={selectedTime === slot.time}
+                        onClick={() => onSelectTime(slot.time)}
+                      >
+                        {slot.time}
+                      </button>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            ))}
-          </div>
-          <div className="legend">
-            <span><i className="legend-dot free" /> Свободно</span>
-            <span><i className="legend-dot busy" /> Занято</span>
-          </div>
-        </>
+              ))}
+            </div>
+            <div className="legend">
+              <span><i className="legend-dot free" /> Свободно</span>
+              <span><i className="legend-dot busy" /> Занято</span>
+            </div>
+          </>
+        ) : (
+          <p className="empty-slots">На эту дату пока нет доступного времени.</p>
+        )
       )}
     </section>
   );
