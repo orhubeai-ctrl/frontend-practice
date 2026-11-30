@@ -187,22 +187,22 @@ export default function App() {
             <p className="eyebrow">ОНЛАЙН-ЗАПИСЬ</p>
             <h1>Выберите дату<br />и время</h1>
             <p className="intro-text">
-              Остался всего один шаг до вашей встречи с красотой.
+              Выберите удобное время для визита в барбершоп.
             </p>
 
             <div className="service-card" id="service">
-              <div className="service-icon">✦</div>
+              <div className="service-icon">✂</div>
               <div>
-                <p className="service-name">Японский эстетический маникюр P.Shine</p>
-                <p className="service-details">Продолжительность: 1 ч 30 мин</p>
+                <p className="service-name">Мужская стрижка</p>
+                <p className="service-details">Продолжительность: 1 час</p>
               </div>
             </div>
 
             <div className="master" id="master">
-              <div className="master-avatar">А</div>
+              <div className="master-avatar">Б</div>
               <div>
-                <p className="master-label">ВАШ МАСТЕР</p>
-                <p className="master-name">Анна Смирнова</p>
+                <p className="master-label">ВАШ БАРБЕР</p>
+                <p className="master-name">Выбранный барбер</p>
               </div>
             </div>
           </div>
