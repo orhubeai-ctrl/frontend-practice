@@ -5,9 +5,11 @@ import CalendarHeader from './components/CalendarHeader.jsx';
 import CalendarGrid from './components/CalendarGrid.jsx';
 import TimeSlots from './components/TimeSlots.jsx';
 import BookingBottomBar from './components/BookingBottomBar.jsx';
-import { buildCalendarGrid } from './data/date.js';
+import { buildCalendarGrid, isDateSelectable } from './data/date.js';
 import { buildSlots } from './data/slots.js';
 import './styles.css';
+
+const DEFAULT_DATE = new Date(2026, 11, 5);
 
 export default function App() {
   const [today] = useState(() => {
@@ -15,12 +17,12 @@ export default function App() {
     return new Date(now.getFullYear(), now.getMonth(), now.getDate());
   });
 
-  const [currentMonth, setCurrentMonth] = useState(today.getMonth());
-  const [currentYear, setCurrentYear] = useState(today.getFullYear());
-  const [selectedDay, setSelectedDay] = useState(today.getDate());
-  const [selectedTime, setSelectedTime] = useState(null);
+  const [currentMonth, setCurrentMonth] = useState(DEFAULT_DATE.getMonth());
+  const [currentYear, setCurrentYear] = useState(DEFAULT_DATE.getFullYear());
+  const [selectedDay, setSelectedDay] = useState(DEFAULT_DATE.getDate());
+  const [selectedTime, setSelectedTime] = useState('14:00');
   const [continueMessage, setContinueMessage] = useState('');
-  const [slots, setSlots] = useState(() => buildSlots(today));
+  const [slots, setSlots] = useState(() => buildSlots(DEFAULT_DATE));
 
   const calendarDays = useMemo(
     () => buildCalendarGrid(currentYear, currentMonth),
@@ -43,14 +45,10 @@ export default function App() {
   }
 
   function handleDayClick(date) {
+    if (!isDateSelectable(date, { day: today.getDate(), month: today.getMonth(), year: today.getFullYear() })) return;
     if (date.getMonth() !== currentMonth || date.getFullYear() !== currentYear) return;
 
-    const day = date.getDate();
-    const isSelectable = date >= today;
-
-    if (!isSelectable) return;
-
-    setSelectedDay(day);
+    setSelectedDay(date.getDate());
     setSelectedTime(null);
     setContinueMessage('');
     setSlots(buildSlots(date));
@@ -74,35 +72,38 @@ export default function App() {
       <SiteHeader />
       <main className="main" id="main">
         <div className="page-top">
-          <a className="back-link" href="#main">← Назад к выбору барбера</a>
+          <a className="back-link" href="#master">← Назад к выбору мастера</a>
           <span className="step">ШАГ 4 ИЗ 6</span>
         </div>
 
         <section className="booking">
           <div className="intro">
-            <p className="eyebrow">ОНЛАЙН-ЗАПИСЬ</p>
+            <p className="eyebrow">ТВОЙ СТИЛЬ. ТВОИ ПРАВИЛА.</p>
             <h1>Выберите дату<br />и время</h1>
             <p className="intro-text">
-              Выберите удобное время для визита в барбершоп.
+              Укажите удобный день и свободное время для посещения CUT / CLUB.
             </p>
 
             <div className="service-card" id="service">
               <div className="service-icon">✂</div>
               <div>
+                <p className="card-caption">ВЫБРАННАЯ УСЛУГА</p>
                 <p className="service-name">Мужская стрижка</p>
-                <p className="service-details">Продолжительность: 1 час</p>
+                <p className="service-details">45 минут · 1 800 ₽</p>
               </div>
             </div>
 
             <div className="master" id="master">
               <div>
-                <p className="master-label">ВАШ БАРБЕР</p>
-                <p className="master-name">Выбранный барбер</p>
+                <p className="master-label">ВАШ МАСТЕР</p>
+                <p className="master-name">Артём Соколов</p>
+                <p className="master-details">Старший барбер · 6 лет опыта</p>
               </div>
             </div>
           </div>
 
           <div className="booking-panel" id="booking">
+            <div className="panel-caption">ВЫБОР ДАТЫ И ВРЕМЕНИ</div>
             <div className="calendar-section">
               <CalendarHeader
                 month={currentMonth}
@@ -113,7 +114,7 @@ export default function App() {
                 days={calendarDays}
                 month={currentMonth}
                 year={currentYear}
-                today={today}
+                today={{ day: today.getDate(), month: today.getMonth(), year: today.getFullYear() }}
                 selectedDay={selectedDay}
                 onDayClick={handleDayClick}
               />
