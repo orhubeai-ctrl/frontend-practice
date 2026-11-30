@@ -1,3 +1,5 @@
+import { isDateSelectable } from '../src/data/date.js';
+
 const currentDate = new Date();
 
 export const today = {
@@ -6,7 +8,18 @@ export const today = {
   year: currentDate.getFullYear()
 };
 
-const DEMO_SLOTS = [
+const TODAY_SLOTS = [
+  { time: '10:00', available: true },
+  { time: '11:00', available: false },
+  { time: '12:00', available: true },
+  { time: '13:00', available: false },
+  { time: '14:00', available: true },
+  { time: '15:30', available: true },
+  { time: '17:00', available: true },
+  { time: '18:30', available: false }
+];
+
+const OTHER_DAYS_SLOTS = [
   { time: '10:00', available: true },
   { time: '11:00', available: true },
   { time: '12:00', available: true },
@@ -17,16 +30,18 @@ const DEMO_SLOTS = [
   { time: '18:30', available: true }
 ];
 
-const DECEMBER_2026_AVAILABLE_DAYS = new Set([
-  1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 14, 15, 16, 17, 18, 19
-]);
-
 export function getSlotsForDate(date) {
-  const isDecemberDemoDate = date.year === 2026 && date.month === 11;
-  const isAvailableDate = !isDecemberDemoDate || DECEMBER_2026_AVAILABLE_DAYS.has(date.day);
+  const isToday =
+    date.day === today.day &&
+    date.month === today.month &&
+    date.year === today.year;
 
-  return DEMO_SLOTS.map((slot) => ({
+  const source = isToday ? TODAY_SLOTS : OTHER_DAYS_SLOTS;
+  const selectedDate = new Date(date.year, date.month, date.day);
+  const dateIsSelectable = isDateSelectable(selectedDate, today);
+
+  return source.map((slot) => ({
     ...slot,
-    available: slot.available && isAvailableDate
+    available: slot.available && dateIsSelectable
   }));
 }
