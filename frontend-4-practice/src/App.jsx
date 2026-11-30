@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { fetchToday, fetchSlots } from './api.js';
 import { buildCalendarGrid } from './data/date.js';
 import SiteHeader from './components/SiteHeader.jsx';
@@ -63,6 +63,8 @@ export default function App() {
   const selectedDateKey = selectedDay === null || currentMonth === null || currentYear === null
     ? null
     : currentYear + '-' + currentMonth + '-' + selectedDay;
+  const latestSelectedDateKey = useRef(selectedDateKey);
+  latestSelectedDateKey.current = selectedDateKey;
 
   useEffect(() => {
     if (!today || !selectedDateKey) {
@@ -85,6 +87,8 @@ export default function App() {
       setSlotsError('');
       setSlots([]);
 
+      const requestKey = selectedDateKey;
+
       try {
         const data = await fetchSlots(requestedDate);
 
@@ -92,15 +96,15 @@ export default function App() {
 
         const responseKey = data.date.year + '-' + data.date.month + '-' + data.date.day;
 
-        if (responseKey !== selectedDateKey) return;
+        if (responseKey !== latestSelectedDateKey.current) return;
 
         setSlots(data.slots);
       } catch (error) {
-        if (!cancelled) {
+        if (!cancelled && requestKey === latestSelectedDateKey.current) {
           setSlotsError(error.message);
         }
       } finally {
-        if (!cancelled) {
+        if (!cancelled && requestKey === latestSelectedDateKey.current) {
           setSlotsLoading(false);
         }
       }
