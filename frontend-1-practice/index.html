@@ -3,19 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Выбор даты и времени — ÉLAIRE</title>
+    <title>Выбор даты и времени — Барбершоп</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <header class="header">
-        <a class="logo" href="#" aria-label="ÉLAIRE — главная">ÉLAIRE</a>
+        <a class="logo" href="#" aria-label="Барбершоп — главная">БАРБЕР</a>
         <nav class="navigation" aria-label="Основная навигация">
             <a href="#">Главная</a>
             <a href="#">Услуги</a>
-            <a href="#">Мастера</a>
+            <a href="#">Барберы</a>
             <a href="#">Контакты</a>
         </nav>
-        <a class="header-phone" href="tel:+78005553535">8 800 555-35-35</a>
+        <a class="header-phone" href="#booking">Записаться</a>
     </header>
 
     <main class="main">
@@ -28,24 +28,24 @@
             <div class="intro">
                 <p class="eyebrow">ОНЛАЙН-ЗАПИСЬ</p>
                 <h1>Выберите дату<br>и время</h1>
-                <p class="intro-text">Остался всего один шаг до вашей встречи с красотой.</p>
+                <p class="intro-text">Выберите удобное время для визита в барбершоп.</p>
                 <div class="service-card">
                     <div class="service-icon">✦</div>
                     <div>
-                        <p class="service-name">Японский эстетический маникюр P.Shine</p>
-                        <p class="service-details">Продолжительность: 1 ч 30 мин</p>
+                        <p class="service-name">Мужская стрижка</p>
+                        <p class="service-details">Продолжительность: 1 час</p>
                     </div>
                 </div>
                 <div class="master">
-                    <div class="master-avatar">А</div>
+                    <div class="master-avatar">Б</div>
                     <div>
-                        <p class="master-label">ВАШ МАСТЕР</p>
-                        <p class="master-name">Анна Смирнова</p>
+                        <p class="master-label">ВАШ БАРБЕР</p>
+                        <p class="master-name">Выбранный барбер</p>
                     </div>
                 </div>
             </div>
 
-            <div class="booking-panel">
+            <div class="booking-panel" id="booking">
                 <div class="calendar-section">
                     <div class="section-heading">
                         <div>
@@ -62,25 +62,48 @@
                         <span class="weekday">СР</span><span class="weekday">ЧТ</span>
                         <span class="weekday">ПТ</span><span class="weekday">СБ</span>
                         <span class="weekday">ВС</span>
-                        <span class="day muted">26</span><span class="day muted">27</span>
-                        <span class="day muted">28</span><span class="day muted">29</span>
-                        <span class="day muted">30</span><button class="day" type="button">31</button>
-                        <button class="day" type="button">1</button>
-                        <button class="day" type="button">2</button><button class="day" type="button">3</button>
-                        <button class="day" type="button">4</button><button class="day" type="button">5</button>
-                        <button class="day" type="button">6</button><button class="day" type="button">7</button>
-                        <button class="day" type="button">8</button><button class="day" type="button">9</button>
-                        <button class="day" type="button">10</button><button class="day" type="button">11</button>
-                        <button class="day" type="button">12</button><button class="day" type="button">13</button>
-                        <button class="day" type="button">14</button><button class="day" type="button">15</button>
-                        <button class="day" type="button">16</button><button class="day" type="button">17</button>
-                        <button class="day" type="button">18</button><button class="day selected" type="button" aria-pressed="true">19</button>
-                        <button class="day" type="button">20</button><button class="day" type="button">21</button>
-                        <button class="day" type="button">22</button><button class="day" type="button">23</button>
-                        <button class="day" type="button">24</button><button class="day" type="button">25</button>
-                        <button class="day" type="button">26</button><button class="day" type="button">27</button>
-                        <button class="day" type="button">28</button><button class="day" type="button">29</button>
-                        <button class="day" type="button">30</button>
+                        <button class="day muted" type="button" disabled>26</button>
+                        <button class="day muted" type="button" disabled>27</button>
+                        <button class="day muted" type="button" disabled>28</button>
+                        <button class="day muted" type="button" disabled>29</button>
+                        <button class="day muted" type="button" disabled>30</button>
+                        <button class="day muted" type="button" disabled>31</button>
+                        <button class="day" type="button" disabled>1</button>
+                        <button class="day" type="button" disabled>2</button>
+                        <button class="day" type="button" disabled>3</button>
+                        <button class="day" type="button" disabled>4</button>
+                        <button class="day" type="button" disabled>5</button>
+                        <button class="day" type="button" disabled>6</button>
+                        <button class="day" type="button" disabled>7</button>
+                        <button class="day" type="button" disabled>8</button>
+                        <button class="day" type="button" disabled>9</button>
+                        <button class="day" type="button" disabled>10</button>
+                        <button class="day" type="button" disabled>11</button>
+                        <button class="day" type="button" disabled>12</button>
+                        <button class="day" type="button" disabled>13</button>
+                        <button class="day" type="button" disabled>14</button>
+                        <button class="day" type="button" disabled>15</button>
+                        <button class="day" type="button" disabled>16</button>
+                        <button class="day" type="button" disabled>17</button>
+                        <button class="day" type="button" disabled>18</button>
+                        <button class="day" type="button" disabled>19</button>
+                        <button class="day" type="button" disabled>20</button>
+                        <button class="day" type="button" disabled>21</button>
+                        <button class="day" type="button" disabled>22</button>
+                        <button class="day" type="button" disabled>23</button>
+                        <button class="day" type="button" disabled>24</button>
+                        <button class="day" type="button" disabled>25</button>
+                        <button class="day" type="button" disabled>26</button>
+                        <button class="day" type="button" disabled>27</button>
+                        <button class="day" type="button" disabled>28</button>
+                        <button class="day" type="button" disabled>29</button>
+                        <button class="day selected" type="button" aria-pressed="true">30</button>
+                        <button class="day muted" type="button" disabled>1</button>
+                        <button class="day muted" type="button" disabled>2</button>
+                        <button class="day muted" type="button" disabled>3</button>
+                        <button class="day muted" type="button" disabled>4</button>
+                        <button class="day muted" type="button" disabled>5</button>
+                        <button class="day muted" type="button" disabled>6</button>
                     </div>
                 </div>
 
@@ -88,7 +111,7 @@
                     <div class="section-heading time-heading">
                         <div>
                             <p class="eyebrow">ДОСТУПНОЕ ВРЕМЯ</p>
-                            <h2>19 ноября, четверг</h2>
+                            <h2>30 ноября, понедельник</h2>
                         </div>
                     </div>
                     <div class="time-grid">
@@ -116,8 +139,8 @@
     </main>
 
     <footer class="footer">
-        <span>ÉLAIRE</span>
-        <p>Красота начинается с заботы о себе</p>
+        <span>БАРБЕР</span>
+        <p>Мужские стрижки и уход за бородой</p>
         <span>© 2026</span>
     </footer>
 </body>
