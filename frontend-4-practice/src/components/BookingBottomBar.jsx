@@ -3,6 +3,7 @@ import { formatSelectedDate } from '../data/date.js';
 export default function BookingBottomBar({
   selectedDate,
   selectedTime,
+  canContinue,
   onContinue,
   continueMessage
 }) {
@@ -23,7 +24,7 @@ export default function BookingBottomBar({
         <button
           className="continue-button"
           type="button"
-          disabled={!selectedDate || !selectedTime}
+          disabled={!canContinue}
           onClick={onContinue}
         >
           Продолжить <span>→</span>
