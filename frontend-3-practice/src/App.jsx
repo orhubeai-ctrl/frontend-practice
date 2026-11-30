@@ -19,6 +19,7 @@ export default function App() {
   const [currentYear, setCurrentYear] = useState(today.getFullYear());
   const [selectedDay, setSelectedDay] = useState(today.getDate());
   const [selectedTime, setSelectedTime] = useState(null);
+  const [continueMessage, setContinueMessage] = useState('');
   const [slots, setSlots] = useState(() => buildSlots(today));
 
   const calendarDays = useMemo(
@@ -37,6 +38,7 @@ export default function App() {
     setCurrentYear(nextMonth.getFullYear());
     setSelectedDay(null);
     setSelectedTime(null);
+    setContinueMessage('');
     setSlots([]);
   }
 
@@ -58,6 +60,12 @@ export default function App() {
     if (!slot || !slot.available) return;
 
     setSelectedTime(time);
+    setContinueMessage('');
+  }
+
+  function handleContinue() {
+    if (!selectedDate || !selectedTime) return;
+    setContinueMessage('Дата и время выбраны. Следующий шаг — контактные данные.');
   }
 
   return (
@@ -120,6 +128,8 @@ export default function App() {
             <BookingBottomBar
               selectedDate={selectedDate}
               selectedTime={selectedTime}
+              onContinue={handleContinue}
+              continueMessage={continueMessage}
             />
           </div>
         </section>
