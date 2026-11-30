@@ -99,9 +99,19 @@ export default function App() {
         if (responseKey !== latestSelectedDateKey.current) return;
 
         setSlots(data.slots);
-        if (!data.slots.some((slot) => slot.time === '14:00' && slot.available) &&
-            requestKey === '2026-11-5') {
+
+        const selectedSlotIsAvailable = data.slots.some(
+          (slot) => slot.time === selectedTime && slot.available
+        );
+
+        if (selectedTime && !selectedSlotIsAvailable) {
           setSelectedTime(null);
+        } else if (
+          !selectedTime &&
+          requestKey === '2026-11-5' &&
+          data.slots.some((slot) => slot.time === DEFAULT_TIME && slot.available)
+        ) {
+          setSelectedTime(DEFAULT_TIME);
         }
       } catch (error) {
         if (!cancelled && requestKey === latestSelectedDateKey.current) {
