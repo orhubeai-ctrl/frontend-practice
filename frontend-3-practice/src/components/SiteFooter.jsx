@@ -1,8 +1,8 @@
 export default function SiteFooter() {
   return (
     <footer className="footer" id="footer">
-      <span>ÉLAIRE</span>
-      <p>Красота начинается с заботы о себе</p>
+      <span>БАРБЕР</span>
+      <p>Мужские стрижки и уход за бородой</p>
       <span>© {new Date().getFullYear()}</span>
     </footer>
   );
