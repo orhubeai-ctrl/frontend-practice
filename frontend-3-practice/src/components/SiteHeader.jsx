@@ -1,14 +1,14 @@
 export default function SiteHeader() {
   return (
     <header className="header">
-      <a className="logo" href="#" aria-label="ÉLAIRE — главная">ÉLAIRE</a>
+      <a className="logo" href="#" aria-label="Барбершоп — главная">БАРБЕР</a>
       <nav className="navigation" aria-label="Основная навигация">
         <a href="#main">Главная</a>
         <a href="#service">Услуги</a>
-        <a href="#master">Мастера</a>
+        <a href="#master">Барберы</a>
         <a href="#footer">Контакты</a>
       </nav>
-      <a className="header-phone" href="tel:+78005553535">8 800 555-35-35</a>
+      <a className="header-phone" href="#booking">Записаться</a>
     </header>
   );
 }
