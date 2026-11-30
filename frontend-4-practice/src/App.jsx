@@ -178,23 +178,24 @@ export default function App() {
       <SiteHeader />
       <main className="main" id="main">
         <div className="page-top">
-          <a className="back-link" href="#main">← Назад к выбору мастера</a>
-          <span className="step">ШАГ 3 ИЗ 5</span>
+          <a className="back-link" href="#master">← Назад к выбору барбера</a>
+          <span className="step">CUT / CLUB · ОНЛАЙН-ЗАПИСЬ</span>
         </div>
 
         <section className="booking">
           <div className="intro">
-            <p className="eyebrow">ОНЛАЙН-ЗАПИСЬ</p>
+            <p className="eyebrow">CUT / CLUB · БАРБЕРШОП</p>
             <h1>Выберите дату<br />и время</h1>
             <p className="intro-text">
-              Выберите удобное время для визита в барбершоп.
+              Подберите удобное время для визита. Свободные часы обновляются после выбора даты.
             </p>
 
             <div className="service-card" id="service">
               <div className="service-icon">✂</div>
               <div>
+                <p className="card-caption">ВЫБРАННАЯ УСЛУГА</p>
                 <p className="service-name">Мужская стрижка</p>
-                <p className="service-details">Продолжительность: 1 час</p>
+                <p className="service-details">Продолжительность: 60 минут</p>
               </div>
             </div>
 
@@ -202,12 +203,13 @@ export default function App() {
               <div className="master-avatar">Б</div>
               <div>
                 <p className="master-label">ВАШ БАРБЕР</p>
-                <p className="master-name">Выбранный барбер</p>
+                <p className="master-name">Барбер выбран на предыдущем шаге</p>
               </div>
             </div>
           </div>
 
           <div className="booking-panel" id="booking">
+            <div className="panel-caption">ВЫБОР ДАТЫ И ВРЕМЕНИ</div>
             <div className="calendar-section">
               <CalendarHeader
                 month={currentMonth}
@@ -229,6 +231,7 @@ export default function App() {
               selectedTime={selectedTime}
               onSelectTime={handleTimeClick}
               hasDate={selectedDay !== null}
+              selectedDate={selectedDate}
               loading={slotsLoading}
               error={slotsError}
               onRetry={() => setSlotsAttempt((value) => value + 1)}
