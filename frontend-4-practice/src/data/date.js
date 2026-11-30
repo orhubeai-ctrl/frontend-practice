@@ -13,9 +13,7 @@ export const DAYS_OF_WEEK = [
   'Четверг', 'Пятница', 'Суббота'
 ];
 
-const DECEMBER_2026_AVAILABLE_DAYS = new Set([
-  1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 14, 15, 16, 17, 18, 19
-]);
+const DECEMBER_2026_UNAVAILABLE_DAYS = new Set([6, 13, 20]);
 
 export function compareDates(date1, date2) {
   const first = new Date(date1.getFullYear(), date1.getMonth(), date1.getDate()).getTime();
@@ -25,10 +23,15 @@ export function compareDates(date1, date2) {
 
 export function isDateSelectable(date, today) {
   const currentDay = new Date(today.year, today.month, today.day);
+
   if (compareDates(date, currentDay) < 0) return false;
 
-  if (date.getFullYear() === 2026 && date.getMonth() === 11) {
-    return DECEMBER_2026_AVAILABLE_DAYS.has(date.getDate());
+  if (
+    date.getFullYear() === 2026 &&
+    date.getMonth() === 11 &&
+    DECEMBER_2026_UNAVAILABLE_DAYS.has(date.getDate())
+  ) {
+    return false;
   }
 
   return true;
